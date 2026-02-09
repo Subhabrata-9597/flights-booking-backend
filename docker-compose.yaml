@@ -1,0 +1,14 @@
+services:
+  flight-postgres:
+    container_name: flight-postgres-dev
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      POSTGRES_DB: ${POSTGRES_DB:-flightimt}
+      PGDATA: /data/postgres
+    volumes:
+      - ./.data:/postgres
+    ports:
+      - "5432:5432"
+   

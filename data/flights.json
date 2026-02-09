@@ -1,0 +1,92 @@
+{
+  "searchId": "DEL-BLR-20260131",
+  "provider": "CRT",
+  "success": true,
+  "result": {
+    "journeys": {
+      "J1": {
+        "sector": "DELBLR20260131"
+      }
+    },
+    "sectors": {
+      "DELBLR20260131": {
+        "DEL-AMD-AI-531_AMD-BLR-AI-9777": {
+          "flUniqueId": "FL001",
+          "flights": [
+            {
+              "sequence": 1,
+              "flightNumber": "AI-531",
+              "departureAirport": { "code": "DEL" },
+              "arrivalAirport": { "code": "AMD" },
+              "departureTime": "2026-01-31T06:00:00+05:30",
+              "arrivalTime": "2026-01-31T07:30:00+05:30",
+              "duration": 90
+            },
+            {
+              "sequence": 2,
+              "flightNumber": "AI-9777",
+              "departureAirport": { "code": "AMD" },
+              "arrivalAirport": { "code": "BLR" },
+              "departureTime": "2026-01-31T08:30:00+05:30",
+              "arrivalTime": "2026-01-31T10:45:00+05:30",
+              "duration": 135
+            }
+          ],
+          "otherDetails": {
+            "totalStops": 1,
+            "lowestPrice": "13366.54",
+            "departureTime": "2026-01-31T06:00:00+05:30",
+            "airline": ["AI"]
+          },
+          "fares": [
+            {
+              "fareGroup": "REGULAR_FARE",
+              "price": {
+                "pricePerAdult": "13366.54"
+              },
+              "refundable": true,
+              "fareIdentifiers": {
+                "cabinType": "ECONOMY",
+                "availableSeatCount": 9
+              }
+            }
+          ]
+        },
+
+        "DEL-BLR-6E-2045": {
+          "flUniqueId": "FL002",
+          "flights": [
+            {
+              "sequence": 1,
+              "flightNumber": "6E-2045",
+              "departureAirport": { "code": "DEL" },
+              "arrivalAirport": { "code": "BLR" },
+              "departureTime": "2026-01-31T14:00:00+05:30",
+              "arrivalTime": "2026-01-31T16:45:00+05:30",
+              "duration": 165
+            }
+          ],
+          "otherDetails": {
+            "totalStops": 0,
+            "lowestPrice": "5999.00",
+            "departureTime": "2026-01-31T14:00:00+05:30",
+            "airline": ["6E"]
+          },
+          "fares": [
+            {
+              "fareGroup": "SAVER",
+              "price": {
+                "pricePerAdult": "5999.00"
+              },
+              "refundable": false,
+              "fareIdentifiers": {
+                "cabinType": "ECONOMY",
+                "availableSeatCount": 3
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

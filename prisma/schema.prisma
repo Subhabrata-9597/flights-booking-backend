@@ -1,0 +1,65 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Search {
+  id            String    @id @default(uuid())
+  source        String
+  destination   String
+  departureDate DateTime
+  returnDate    DateTime?
+  tripType      String
+  passengers    Int
+  createdAt     DateTime  @default(now())
+  updated_at    DateTime  @default(now()) @updatedAt
+
+  selectedFlight SelectedFlight?
+  booking        Booking[]
+}
+
+model SelectedFlight {
+  id        String @id @default(uuid())
+  searchId  String @unique
+  flightKey String
+  fareId    String
+
+  flightData Json // full flight JSON from search
+  fareData   Json // selected fare object
+
+  createdAt  DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+
+  search Search @relation(fields: [searchId], references: [id])
+}
+
+enum BookingStatus {
+  INITIATED
+  CONFIRMED
+  CANCELLED
+  FAILED
+}
+
+model Booking {
+  id        String @id @default(uuid())
+  searchId  String
+
+  traveller Json
+  price     Float
+  status    BookingStatus @default(CONFIRMED)
+
+  createdAt  DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+  search     Search   @relation(fields: [searchId], references: [id])
+}
+
